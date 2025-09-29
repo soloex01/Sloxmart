@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: sloxmart-backend
+    env: node
+    plan: free
+    buildCommand: 'cd backend && npm install'
+    startCommand: 'node backend/server.js'
+    autoDeploy: true
+    disk:
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: '4000'
+      - key: JWT_SECRET
+        value: '${JWT_SECRET}'
+      - key: STRIPE_SECRET
+        value: '${STRIPE_SECRET}'
+      - key: FRONTEND_URL
+        value: '${FRONTEND_URL}'
